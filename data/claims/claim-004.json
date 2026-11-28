@@ -1,0 +1,16 @@
+{
+  "policyNumber": "CAR-001",
+  "policyId": "policy-001",
+  "customerId": "customer-001",
+  "claimant": "Test Customer",
+  "type": "CAR",
+  "incidentDate": "2026-11-20",
+  "claimedAmount": 100,
+  "currency": "EUR",
+  "description": "Front bumper scratched during a parking incident.",
+  "documents": [],
+  "analysisRound": 1,
+  "reanalysis": false,
+  "submittedAt": "2026-11-28T12:00:00Z",
+  "claimId": "claim-004"
+}

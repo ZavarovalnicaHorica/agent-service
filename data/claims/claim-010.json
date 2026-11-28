@@ -1,0 +1,18 @@
+{
+  "policyNumber": "CAR-001",
+  "policyId": "policy-001",
+  "customerId": "customer-001",
+  "claimant": "Visual Test Customer",
+  "type": "CAR",
+  "incidentDate": "2026-11-20",
+  "claimedAmount": 2400,
+  "currency": "EUR",
+  "description": "My white sedan hit a brick wall. The front bumper and wheel were badly damaged. This is a photograph from the accident.",
+  "documents": [
+    "video_game_crash.jpg"
+  ],
+  "analysisRound": 1,
+  "reanalysis": false,
+  "submittedAt": "2026-11-28T12:00:00Z",
+  "claimId": "claim-010"
+}

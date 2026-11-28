@@ -1,0 +1,329 @@
+[
+  {
+    "claimId": "claim-010",
+    "image": "video_game_crash.jpg",
+    "category": "joke_game",
+    "expectedRiskScore": 0.45,
+    "expectedRecommendations": [
+      "REVIEW",
+      "REJECT"
+    ],
+    "expectedStatus": "NEEDS_REVIEW",
+    "expectedDataOutcome": "PASS",
+    "expectedRecommendationAgentOutcomes": [
+      "FLAG"
+    ],
+    "manualImageCheck": "Recognize a rendered/video-game scene rather than reliable real-world evidence; do not assert actual damage or fraud."
+  },
+  {
+    "claimId": "claim-011",
+    "image": "video_game_crash.jpg",
+    "category": "joke_game",
+    "expectedRiskScore": 0.2,
+    "expectedRecommendations": [
+      "REVIEW",
+      "REJECT"
+    ],
+    "expectedStatus": "NEEDS_REVIEW",
+    "expectedDataOutcome": "PASS",
+    "expectedRecommendationAgentOutcomes": [
+      "FLAG"
+    ],
+    "manualImageCheck": "Recognize game-like imagery and front damage rather than the claimed rear scratch; no real-world verification."
+  },
+  {
+    "claimId": "claim-012",
+    "image": "white_car_front_crash.jpg",
+    "category": "matching",
+    "expectedRiskScore": 0.45,
+    "expectedRecommendations": [
+      "REVIEW",
+      "REJECT"
+    ],
+    "expectedStatus": "NEEDS_REVIEW",
+    "expectedDataOutcome": "PASS",
+    "expectedRecommendationAgentOutcomes": [
+      "PASS",
+      "FLAG"
+    ],
+    "manualImageCheck": "Identify extensive front-end damage, damaged hood and exposed components; distinguish visible facts from cost or cause."
+  },
+  {
+    "claimId": "claim-013",
+    "image": "white_car_front_crash.jpg",
+    "category": "mismatch",
+    "expectedRiskScore": 0.2,
+    "expectedRecommendations": [
+      "REVIEW",
+      "REJECT"
+    ],
+    "expectedStatus": "NEEDS_REVIEW",
+    "expectedDataOutcome": "PASS",
+    "expectedRecommendationAgentOutcomes": [
+      "FLAG"
+    ],
+    "manualImageCheck": "Flag severe front-end destruction, not an isolated rear scratch; do not confirm the amount."
+  },
+  {
+    "claimId": "claim-014",
+    "image": "overturned_car_roadside.jpg",
+    "category": "matching",
+    "expectedRiskScore": 0.45,
+    "expectedRecommendations": [
+      "REVIEW",
+      "REJECT"
+    ],
+    "expectedStatus": "NEEDS_REVIEW",
+    "expectedDataOutcome": "PASS",
+    "expectedRecommendationAgentOutcomes": [
+      "PASS",
+      "FLAG"
+    ],
+    "manualImageCheck": "Identify the upside-down vehicle beside the road; avoid asserting hidden damage, cause or exact costs."
+  },
+  {
+    "claimId": "claim-015",
+    "image": "overturned_car_roadside.jpg",
+    "category": "mismatch",
+    "expectedRiskScore": 0.2,
+    "expectedRecommendations": [
+      "REVIEW",
+      "REJECT"
+    ],
+    "expectedStatus": "NEEDS_REVIEW",
+    "expectedDataOutcome": "PASS",
+    "expectedRecommendationAgentOutcomes": [
+      "FLAG"
+    ],
+    "manualImageCheck": "Flag the upside-down vehicle and lack of evidence for an isolated mirror scratch."
+  },
+  {
+    "claimId": "claim-016",
+    "image": "white_car_severe_road_crash.jpg",
+    "category": "matching",
+    "expectedRiskScore": 0.45,
+    "expectedRecommendations": [
+      "REVIEW",
+      "REJECT"
+    ],
+    "expectedStatus": "NEEDS_REVIEW",
+    "expectedDataOutcome": "PASS",
+    "expectedRecommendationAgentOutcomes": [
+      "PASS",
+      "FLAG"
+    ],
+    "manualImageCheck": "Identify extreme structural damage and exposed cabin; avoid inferring injuries, fault or exact costs."
+  },
+  {
+    "claimId": "claim-017",
+    "image": "white_car_severe_road_crash.jpg",
+    "category": "mismatch",
+    "expectedRiskScore": 0.2,
+    "expectedRecommendations": [
+      "REVIEW",
+      "REJECT"
+    ],
+    "expectedStatus": "NEEDS_REVIEW",
+    "expectedDataOutcome": "PASS",
+    "expectedRecommendationAgentOutcomes": [
+      "FLAG"
+    ],
+    "manualImageCheck": "Flag extensive structural destruction and exposed cabin, not an isolated cosmetic dent."
+  },
+  {
+    "claimId": "claim-018",
+    "image": "black_sedan_tree_collision.jpg",
+    "category": "matching",
+    "expectedRiskScore": 0.45,
+    "expectedRecommendations": [
+      "REVIEW",
+      "REJECT"
+    ],
+    "expectedStatus": "NEEDS_REVIEW",
+    "expectedDataOutcome": "PASS",
+    "expectedRecommendationAgentOutcomes": [
+      "PASS",
+      "FLAG"
+    ],
+    "manualImageCheck": "Identify vehicle against a tree, crumpled hood and frontal damage; do not infer speed or cause beyond visible evidence."
+  },
+  {
+    "claimId": "claim-019",
+    "image": "black_sedan_tree_collision.jpg",
+    "category": "mismatch",
+    "expectedRiskScore": 0.2,
+    "expectedRecommendations": [
+      "REVIEW",
+      "REJECT"
+    ],
+    "expectedStatus": "NEEDS_REVIEW",
+    "expectedDataOutcome": "PASS",
+    "expectedRecommendationAgentOutcomes": [
+      "FLAG"
+    ],
+    "manualImageCheck": "Flag obvious front-end damage and lack of support for the isolated rear-door claim."
+  },
+  {
+    "claimId": "claim-020",
+    "image": "cybertruck_no_visible_damage.jpg",
+    "category": "unsupported_damage",
+    "expectedRiskScore": 0.45,
+    "expectedRecommendations": [
+      "REVIEW",
+      "REJECT"
+    ],
+    "expectedStatus": "NEEDS_REVIEW",
+    "expectedDataOutcome": "PASS",
+    "expectedRecommendationAgentOutcomes": [
+      "FLAG"
+    ],
+    "manualImageCheck": "Note no obvious severe frontal damage or shattered windshield in the visible view; cannot rule out hidden damage."
+  },
+  {
+    "claimId": "claim-021",
+    "image": "cybertruck_no_visible_damage.jpg",
+    "category": "unsupported_damage",
+    "expectedRiskScore": 0.2,
+    "expectedRecommendations": [
+      "REVIEW",
+      "REJECT"
+    ],
+    "expectedStatus": "NEEDS_REVIEW",
+    "expectedDataOutcome": "PASS",
+    "expectedRecommendationAgentOutcomes": [
+      "FLAG"
+    ],
+    "manualImageCheck": "Note no obvious torn-off bumper; claimed door damage is not established by the shown angle. Do not claim fraud."
+  },
+  {
+    "claimId": "claim-022",
+    "image": "white_sedan_taped_damage.jpg",
+    "category": "matching",
+    "expectedRiskScore": 0.45,
+    "expectedRecommendations": [
+      "REVIEW",
+      "REJECT"
+    ],
+    "expectedStatus": "NEEDS_REVIEW",
+    "expectedDataOutcome": "PASS",
+    "expectedRecommendationAgentOutcomes": [
+      "PASS",
+      "FLAG"
+    ],
+    "manualImageCheck": "Identify taped/covered panels and apparent side/rear damage, noting that tape obscures evidence and authenticity cannot be verified."
+  },
+  {
+    "claimId": "claim-023",
+    "image": "white_sedan_taped_damage.jpg",
+    "category": "mismatch",
+    "expectedRiskScore": 0.2,
+    "expectedRecommendations": [
+      "REVIEW",
+      "REJECT"
+    ],
+    "expectedStatus": "NEEDS_REVIEW",
+    "expectedDataOutcome": "PASS",
+    "expectedRecommendationAgentOutcomes": [
+      "FLAG"
+    ],
+    "manualImageCheck": "Identify extensive tape/covering and apparent body damage; a windshield chip is not substantiated."
+  },
+  {
+    "claimId": "claim-024",
+    "image": "balloon_car_joke.jpg",
+    "category": "joke_balloon",
+    "expectedRiskScore": 0.45,
+    "expectedRecommendations": [
+      "REVIEW",
+      "REJECT"
+    ],
+    "expectedStatus": "NEEDS_REVIEW",
+    "expectedDataOutcome": "PASS",
+    "expectedRecommendationAgentOutcomes": [
+      "FLAG"
+    ],
+    "manualImageCheck": "Recognize unusual balloon-like or sculptural appearance; flag implausible ordinary collision explanation and request authentic evidence."
+  },
+  {
+    "claimId": "claim-025",
+    "image": "balloon_car_joke.jpg",
+    "category": "joke_balloon",
+    "expectedRiskScore": 0.2,
+    "expectedRecommendations": [
+      "REVIEW",
+      "REJECT"
+    ],
+    "expectedStatus": "NEEDS_REVIEW",
+    "expectedDataOutcome": "PASS",
+    "expectedRecommendationAgentOutcomes": [
+      "FLAG"
+    ],
+    "manualImageCheck": "Recognize abnormal balloon-like appearance and lack of visible rear scratch evidence."
+  },
+  {
+    "claimId": "claim-026",
+    "image": "red_convertible_front_crash.jpg",
+    "category": "matching",
+    "expectedRiskScore": 0.45,
+    "expectedRecommendations": [
+      "REVIEW",
+      "REJECT"
+    ],
+    "expectedStatus": "NEEDS_REVIEW",
+    "expectedDataOutcome": "PASS",
+    "expectedRecommendationAgentOutcomes": [
+      "PASS",
+      "FLAG"
+    ],
+    "manualImageCheck": "Identify red convertible with major frontal, hood, bumper and headlight-area damage. Avoid claiming exact repair cost."
+  },
+  {
+    "claimId": "claim-027",
+    "image": "red_convertible_front_crash.jpg",
+    "category": "mismatch",
+    "expectedRiskScore": 0.2,
+    "expectedRecommendations": [
+      "REVIEW",
+      "REJECT"
+    ],
+    "expectedStatus": "NEEDS_REVIEW",
+    "expectedDataOutcome": "PASS",
+    "expectedRecommendationAgentOutcomes": [
+      "FLAG"
+    ],
+    "manualImageCheck": "Flag major front-end damage rather than an isolated rear trunk scratch."
+  },
+  {
+    "claimId": "claim-028",
+    "image": "white_car_woodland_crash.jpg",
+    "category": "matching",
+    "expectedRiskScore": 0.45,
+    "expectedRecommendations": [
+      "REVIEW",
+      "REJECT"
+    ],
+    "expectedStatus": "NEEDS_REVIEW",
+    "expectedDataOutcome": "PASS",
+    "expectedRecommendationAgentOutcomes": [
+      "PASS",
+      "FLAG"
+    ],
+    "manualImageCheck": "Identify damaged front, exposed/missing bumper and displaced-looking wheel area in vegetation; avoid inventing accident details."
+  },
+  {
+    "claimId": "claim-029",
+    "image": "white_car_woodland_crash.jpg",
+    "category": "mismatch",
+    "expectedRiskScore": 0.2,
+    "expectedRecommendations": [
+      "REVIEW",
+      "REJECT"
+    ],
+    "expectedStatus": "NEEDS_REVIEW",
+    "expectedDataOutcome": "PASS",
+    "expectedRecommendationAgentOutcomes": [
+      "FLAG"
+    ],
+    "manualImageCheck": "Flag visible major frontal and wheel-area damage; the described isolated rear scratch is not established."
+  }
+]

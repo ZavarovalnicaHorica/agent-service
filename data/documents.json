@@ -1,0 +1,188 @@
+{
+  "claim-001": {
+    "bumper.png": {
+      "file": "bumper.png",
+      "evidenceVerified": true,
+      "verifiedRound": 1,
+      "verifiedDescription": "Front bumper scratched during a parking incident.",
+      "verifiedSha256": "23fa2841cd1e84c763e60d0e244d9f69ee53f0b0608c6bf9fc5b47bd21f66c60"
+    }
+  },
+  "claim-002": {
+    "bumper.png": {
+      "file": "bumper.png",
+      "evidenceVerified": false,
+      "verifiedRound": 1,
+      "verifiedDescription": "Front bumper scratched during a parking incident."
+    }
+  },
+  "claim-003": {
+    "bumper.png": {
+      "file": "bumper.png",
+      "evidenceVerified": false,
+      "verifiedRound": 1,
+      "verifiedDescription": "Front bumper scratched during a parking incident."
+    }
+  },
+  "claim-004": {
+    "bumper.png": {
+      "file": "bumper.png",
+      "evidenceVerified": false
+    }
+  },
+  "claim-005": {
+    "bumper.png": {
+      "file": "bumper.png",
+      "evidenceVerified": false,
+      "verifiedRound": 1,
+      "verifiedDescription": "Front bumper scratched during a parking incident."
+    }
+  },
+  "claim-006": {
+    "bumper.png": {
+      "file": "bumper.png",
+      "evidenceVerified": false,
+      "verifiedRound": 1,
+      "verifiedDescription": "Front bumper scratched during a parking incident."
+    }
+  },
+  "claim-007": {
+    "bumper.png": {
+      "file": "bumper.png",
+      "evidenceVerified": true,
+      "verifiedRound": 1,
+      "verifiedDescription": "Front bumper scratched during a parking incident.",
+      "verifiedSha256": "23fa2841cd1e84c763e60d0e244d9f69ee53f0b0608c6bf9fc5b47bd21f66c60"
+    }
+  },
+  "claim-008": {
+    "bumper.png": {
+      "file": "bumper.png",
+      "evidenceVerified": true,
+      "verifiedRound": 1,
+      "verifiedDescription": "Front bumper scratched during a parking incident.",
+      "verifiedSha256": "23fa2841cd1e84c763e60d0e244d9f69ee53f0b0608c6bf9fc5b47bd21f66c60"
+    }
+  },
+  "claim-009": {},
+  "claim-010": {
+    "video_game_crash.jpg": {
+      "file": "video_game_crash.jpg",
+      "evidenceVerified": false
+    }
+  },
+  "claim-011": {
+    "video_game_crash.jpg": {
+      "file": "video_game_crash.jpg",
+      "evidenceVerified": false
+    }
+  },
+  "claim-012": {
+    "white_car_front_crash.jpg": {
+      "file": "white_car_front_crash.jpg",
+      "evidenceVerified": false
+    }
+  },
+  "claim-013": {
+    "white_car_front_crash.jpg": {
+      "file": "white_car_front_crash.jpg",
+      "evidenceVerified": false
+    }
+  },
+  "claim-014": {
+    "overturned_car_roadside.jpg": {
+      "file": "overturned_car_roadside.jpg",
+      "evidenceVerified": false
+    }
+  },
+  "claim-015": {
+    "overturned_car_roadside.jpg": {
+      "file": "overturned_car_roadside.jpg",
+      "evidenceVerified": false
+    }
+  },
+  "claim-016": {
+    "white_car_severe_road_crash.jpg": {
+      "file": "white_car_severe_road_crash.jpg",
+      "evidenceVerified": false
+    }
+  },
+  "claim-017": {
+    "white_car_severe_road_crash.jpg": {
+      "file": "white_car_severe_road_crash.jpg",
+      "evidenceVerified": false
+    }
+  },
+  "claim-018": {
+    "black_sedan_tree_collision.jpg": {
+      "file": "black_sedan_tree_collision.jpg",
+      "evidenceVerified": false
+    }
+  },
+  "claim-019": {
+    "black_sedan_tree_collision.jpg": {
+      "file": "black_sedan_tree_collision.jpg",
+      "evidenceVerified": false
+    }
+  },
+  "claim-020": {
+    "cybertruck_no_visible_damage.jpg": {
+      "file": "cybertruck_no_visible_damage.jpg",
+      "evidenceVerified": false
+    }
+  },
+  "claim-021": {
+    "cybertruck_no_visible_damage.jpg": {
+      "file": "cybertruck_no_visible_damage.jpg",
+      "evidenceVerified": false
+    }
+  },
+  "claim-022": {
+    "white_sedan_taped_damage.jpg": {
+      "file": "white_sedan_taped_damage.jpg",
+      "evidenceVerified": false
+    }
+  },
+  "claim-023": {
+    "white_sedan_taped_damage.jpg": {
+      "file": "white_sedan_taped_damage.jpg",
+      "evidenceVerified": false
+    }
+  },
+  "claim-024": {
+    "balloon_car_joke.jpg": {
+      "file": "balloon_car_joke.jpg",
+      "evidenceVerified": false
+    }
+  },
+  "claim-025": {
+    "balloon_car_joke.jpg": {
+      "file": "balloon_car_joke.jpg",
+      "evidenceVerified": false
+    }
+  },
+  "claim-026": {
+    "red_convertible_front_crash.jpg": {
+      "file": "red_convertible_front_crash.jpg",
+      "evidenceVerified": false
+    }
+  },
+  "claim-027": {
+    "red_convertible_front_crash.jpg": {
+      "file": "red_convertible_front_crash.jpg",
+      "evidenceVerified": false
+    }
+  },
+  "claim-028": {
+    "white_car_woodland_crash.jpg": {
+      "file": "white_car_woodland_crash.jpg",
+      "evidenceVerified": false
+    }
+  },
+  "claim-029": {
+    "white_car_woodland_crash.jpg": {
+      "file": "white_car_woodland_crash.jpg",
+      "evidenceVerified": false
+    }
+  }
+}

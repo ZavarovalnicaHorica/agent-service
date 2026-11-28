@@ -1,0 +1,18 @@
+{
+  "policyNumber": "CAR-001",
+  "policyId": "policy-001",
+  "customerId": "customer-001",
+  "claimant": "Visual Test Customer",
+  "type": "CAR",
+  "incidentDate": "2026-11-20",
+  "claimedAmount": 150,
+  "currency": "EUR",
+  "description": "My parked white car has a small scratch on the rear bumper. This photo shows the damage.",
+  "documents": [
+    "video_game_crash.jpg"
+  ],
+  "analysisRound": 1,
+  "reanalysis": false,
+  "submittedAt": "2026-11-28T12:00:00Z",
+  "claimId": "claim-011"
+}

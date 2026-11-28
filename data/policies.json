@@ -1,0 +1,22 @@
+[
+  {
+    "policyId": "policy-001",
+    "policyNumber": "CAR-001",
+    "customerId": "customer-001",
+    "type": "CAR",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31",
+    "active": true,
+    "coversVehicleDamage": true
+  },
+  {
+    "policyId": "policy-expired",
+    "policyNumber": "CAR-EXPIRED",
+    "customerId": "customer-001",
+    "type": "CAR",
+    "validFrom": "2024-01-01",
+    "validTo": "2024-12-31",
+    "active": true,
+    "coversVehicleDamage": true
+  }
+]
