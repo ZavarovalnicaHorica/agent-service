@@ -43,4 +43,11 @@ python -u run_visual_claims.py --delay 65 --timeout 600
 - 20/20 live visual workflow tests passed.
 - All three employee decision paths and reanalysis tested.
 
-Business services are currently mocked. Integration with actual services and detailed visual accuracy evaluation remain future work.
+By default the business services are mocked. With `--real-services` the agent reads the real ClaimsService,
+PolicyService and DocumentService (REST, signed in as an AGENT account) and calls RiskService over gRPC with TLS
+(`real_services.py`; settings in `.env.example`). Detailed visual accuracy evaluation remains future work.
+
+```bash
+python main.py --real-services            # real model (LLM key in .env)
+python main.py --real-services --mock-llm # simulated model
+```

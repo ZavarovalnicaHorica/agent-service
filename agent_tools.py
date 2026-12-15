@@ -24,7 +24,7 @@ class ClaimTools:
         self.used = []
     def get_claim(self):
         current = self.services.get_claim(self.claim.claimId)
-        if current.model_dump() != self.claim.model_dump():
+        if current.snapshot() != self.claim.snapshot():
             raise ServiceError('CLAIM_CHANGED', 'Current claim differs from submission snapshot.')
         return current
     def get_policy(self): return self.services.get_policy(self.claim)

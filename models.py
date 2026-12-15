@@ -42,6 +42,11 @@ class Claim(Wire):
             raise ValueError('duplicate document names')
         return names
 
+    def snapshot(self):
+        # What must not change between the Kafka event and the claim read back from ClaimsService.
+        # submittedAt is the time the event was published, ClaimsService does not return it.
+        return self.model_dump(exclude={'submittedAt'})
+
     def public_context(self):
         # No claimant name, customer ID, policy number or document names sent to LLM.
         return {'type': self.type, 'description': self.description,

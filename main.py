@@ -46,13 +46,18 @@ def main():
     parser.add_argument('--engine',choices=['langgraph','direct'],default='langgraph')
     parser.add_argument('--apply-mock',action='store_true',help='Also apply recommendation to mock ClaimsService for local demos')
     parser.add_argument('--local-services',action='store_true',help='Use in-process mocks instead of mock HTTP APIs')
+    parser.add_argument('--real-services',action='store_true',help='Use the real Claims, Policy, Document and Risk services (see real_services.py)')
     parser.add_argument('--db',default=os.getenv('EVENT_DB','agent_events.sqlite3'))
     args=parser.parse_args()
     logging.basicConfig(level=logging.INFO,format='%(asctime)s %(levelname)s %(message)s')
     from confluent_kafka import Consumer, Producer
     from llm import invoke_with_retry
     from demo_llm import DemoLLM
-    services=MockServices() if args.local_services else HTTPServices(os.getenv('MOCK_SERVICES_URL','http://127.0.0.1:8001'))
+    if args.real_services:
+        from real_services import RealServices
+        services=RealServices.from_env()
+    else:
+        services=MockServices() if args.local_services else HTTPServices(os.getenv('MOCK_SERVICES_URL','http://127.0.0.1:8001'))
     workflow=ClaimWorkflow(services,DemoLLM() if args.mock_llm else invoke_with_retry,args.engine)
     store=EventStore(args.db)
     consumer=Consumer({'bootstrap.servers':KAFKA_SERVER,'group.id':os.getenv('KAFKA_GROUP_ID','agent-service'),

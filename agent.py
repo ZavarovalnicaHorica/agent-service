@@ -7,15 +7,20 @@ not either model, owns routing and automatic-approval eligibility.
 import base64
 import json
 import logging
+import os
 from typing import TypedDict, Literal, Callable
 from pydantic import BaseModel, ConfigDict, Field
 from llm import invoke_with_retry, LLMError
 from models import Claim, Policy, Document, RiskResult, AgentCheck, Recommendation
 from mock_services import ServiceError
 from agent_tools import ClaimTools, ToolPlan, TOOL_DESCRIPTIONS
-from risk_service import MAX_IMAGES, MAX_IMAGE_BYTES, MAX_TOTAL_IMAGE_BYTES, MAX_AMOUNT, MAX_RISK
+from risk_service import MAX_IMAGES, MAX_IMAGE_BYTES, MAX_TOTAL_IMAGE_BYTES, MAX_AMOUNT, MAX_RISK, SUPPORTED_IMAGES
 
 logger = logging.getLogger(__name__)
+
+# Opt-in: photos that the recommendation agent found consistent with the description count as verified
+# evidence, so a small claim can still be approved automatically. Off by default.
+TRUST_VISUAL_CHECK = os.getenv('AGENT_TRUST_VISUAL_CHECK', 'false').strip().lower() == 'true'
 
 class DamageAssessment(BaseModel):
     model_config = ConfigDict(extra='forbid', strict=True)
@@ -94,7 +99,7 @@ class ClaimWorkflow:
             # Kafka supplies claimant and description. Re-read authoritative mock state
             # to avoid approving a stale or altered event.
             current = self.services.get_claim(claim.claimId)
-            if current.model_dump() != claim.model_dump():
+            if current.snapshot() != claim.snapshot():
                 raise ServiceError('CLAIM_CHANGED', 'Claim differs from authoritative snapshot.')
             policy = self.services.get_policy(claim)
             documents = self.services.get_documents(claim)
@@ -184,9 +189,37 @@ class ClaimWorkflow:
     def unsupported_claim(self, state):
         return self.make_result(state, 'REVIEW', 'Only CAR claims are supported; employee review required.')
 
+    @staticmethod
+    def photos_confirmed(state):
+        assessment = state['damage_assessment']
+        return (assessment.description_consistent is True and not assessment.missing_information
+            and assessment.proposed_action == 'APPROVE' and bool(state.get('images'))
+            and all(check.outcome == 'PASS' for check in state.get('checks', [])))
+
+    def approve_after_photo_check(self, state):
+        # AGENT_TRUST_VISUAL_CHECK=true: mark the photos as verified and let RiskService score the claim
+        # again. Approval still needs every deterministic rule (eligible), and ClaimsService checks them again.
+        try:
+            documents = [d.model_copy(update={'evidenceVerified': True})
+                         if d.available and d.contentType in SUPPORTED_IMAGES else d for d in state['documents']]
+            risk = self.services.evaluate_risk(state['claim'], state.get('policy'), documents)
+        except Exception as exc:
+            logger.warning('Risk re-check after photo check failed: %s', getattr(exc, 'code', type(exc).__name__))
+            return None
+        candidate = {**state, 'documents': documents, 'risk': risk}
+        if not self.eligible(candidate):
+            return None
+        logger.info('Photos confirmed and rules passed claim=%s', state['claim'].claimId)
+        return self.make_result(candidate, 'APPROVE',
+            'Photos match the description and every rule check passed. ' + state['checks'][-1].note)
+
     def finalize_recommendation(self, state):
         # Once the initial gate required agent support, the result remains advisory.
         # Even an LLM APPROVE cannot bypass missing evidence or other hard rules.
+        if TRUST_VISUAL_CHECK and self.photos_confirmed(state):
+            approved = self.approve_after_photo_check(state)
+            if approved:
+                return approved
         assessment = state['damage_assessment']
         action = 'REJECT' if assessment.proposed_action == 'REJECT' else 'REVIEW'
         return self.make_result(state, action, 'Employee decision required. ' + state['checks'][-1].note,
