@@ -1,0 +1,49 @@
+name: agent-service
+
+replicaCount: 1
+
+image:
+  repository: agent-service
+  tag: dev
+  pullPolicy: IfNotPresent
+
+kafka:
+  bootstrapServers: horica-kafka-kafka-bootstrap.kafka:9092
+  topicPrefix: staging.
+
+services:
+  authUrl: http://auth-service:8081
+  claimsUrl: http://claims-service:8080
+  policiesUrl: http://policy-service:8080
+  documentsUrl: http://document-service:8080
+  riskTarget: risk-service.staging.svc.cluster.local:7262
+
+secrets:
+  llm:
+    # Provision this staging secret with the selected provider API key.
+    name: agent-service-llm
+    groqApiKey: GROQ_API_KEY
+  auth:
+    # Provision the AgentService account credentials in auth-service.
+    name: agent-service-auth
+    email: AGENT_EMAIL
+    password: AGENT_PASSWORD
+  risk:
+    # These are shared with risk-service; keep the token staging-only.
+    name: risk-service-access
+    token: AGENT_TOKEN
+  riskCa:
+    # CA certificate matching risk-service.staging.svc.cluster.local.
+    name: risk-service-ca
+    key: ca.crt
+
+persistence:
+  size: 1Gi
+  storageClassName: ""
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    memory: 1Gi

@@ -1,0 +1,88 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Values.name }}
+  labels:
+    app: {{ .Values.name }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: {{ .Values.name }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Values.name }}
+    spec:
+      securityContext:
+        fsGroup: 10001
+      containers:
+        - name: {{ .Values.name }}
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          args: ["--real-services"]
+          env:
+            - name: LLM_PROVIDER
+              value: groq
+            - name: GROQ_MODEL
+              value: qwen/qwen3.8-27b
+            - name: KAFKA_BOOTSTRAP_SERVERS
+              value: {{ .Values.kafka.bootstrapServers | quote }}
+            - name: KAFKA_TOPIC_PREFIX
+              value: {{ .Values.kafka.topicPrefix | quote }}
+            - name: KAFKA_GROUP_ID
+              value: staging.agent-service
+            - name: EVENT_DB
+              value: /data/agent_events.sqlite3
+            - name: AUTH_URL
+              value: {{ .Values.services.authUrl | quote }}
+            - name: CLAIMS_URL
+              value: {{ .Values.services.claimsUrl | quote }}
+            - name: POLICIES_URL
+              value: {{ .Values.services.policiesUrl | quote }}
+            - name: DOCUMENTS_URL
+              value: {{ .Values.services.documentsUrl | quote }}
+            - name: RISK_TARGET
+              value: {{ .Values.services.riskTarget | quote }}
+            - name: RISK_CA_FILE
+              value: /var/run/risk-ca/ca.crt
+            - name: RISK_AGENT_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.secrets.risk.name }}
+                  key: {{ .Values.secrets.risk.token }}
+            - name: AGENT_EMAIL
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.secrets.auth.name }}
+                  key: {{ .Values.secrets.auth.email }}
+            - name: AGENT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.secrets.auth.name }}
+                  key: {{ .Values.secrets.auth.password }}
+            - name: GROQ_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.secrets.llm.name }}
+                  key: {{ .Values.secrets.llm.groqApiKey }}
+          volumeMounts:
+            - name: data
+              mountPath: /data
+            - name: risk-ca
+              mountPath: /var/run/risk-ca
+              readOnly: true
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: {{ .Values.name }}-data
+        - name: risk-ca
+          secret:
+            secretName: {{ .Values.secrets.riskCa.name }}
+            items:
+              - key: {{ .Values.secrets.riskCa.key }}
+                path: ca.crt
