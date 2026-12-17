@@ -5,6 +5,12 @@ on:
     branches: [main]
   push:
     branches: [main]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Image tag (commit SHA) to deploy to prod. Empty = the commit this run starts from."
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -17,6 +23,7 @@ env:
 
 jobs:
   test:
+    if: github.event_name != 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -30,7 +37,9 @@ jobs:
       - name: Check the Helm chart
         run: |
           curl -fsSL https://get.helm.sh/helm-${HELM_VERSION}-linux-amd64.tar.gz | tar xz
-          ./linux-amd64/helm lint helm -f helm/values-staging.yaml
+          for f in helm/values-*.yaml; do
+            ./linux-amd64/helm lint helm -f "$f"
+          done
 
   build:
     needs: test
@@ -38,12 +47,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: docker/setup-buildx-action@v3
       - name: Log in to Docker Hub
         uses: docker/login-action@v3
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v3
       - name: Build and push
         uses: docker/build-push-action@v6
         with:
@@ -73,48 +82,28 @@ jobs:
         with:
           resource-group: ${{ vars.AKS_RESOURCE_GROUP }}
           cluster-name: ${{ vars.AKS_CLUSTER_NAME }}
-      # - uses: azure/setup-helm@v4
-      #   with:
-      #     version: ${{ env.HELM_VERSION }}
-      # - name: Deploy to staging
-      #   run: |
-      #     helm upgrade --install "$RELEASE" ./helm -n staging \
-      #       -f helm/values-staging.yaml \
-      #       --set image.repository="${{ secrets.DOCKERHUB_USERNAME }}/$IMAGE_NAME" \
-      #       --set image.tag="${{ github.sha }}" \
-      #       --wait --rollback-on-failure --timeout 5m
-      # - name: Show what is running
-      #   if: always() && steps.aks.outcome == 'success'
-      #   run: kubectl get pods -n staging -l app="$RELEASE" -o wide
       - uses: azure/setup-helm@v4
         with:
           version: ${{ env.HELM_VERSION }}
-      - name: Ensure DB secret exists
-        run: |
-          kubectl -n staging create secret generic db-documents \
-            --from-literal=DB_CONNECTION_STRING="Host=${{ vars.DB_HOST }};Port=5432;Database=documents_staging;Username=${{ vars.DB_USER }};Password=${{ secrets.DB_SHARED_PASSWORD }};Ssl Mode=Require" \
-            --dry-run=client -o yaml | kubectl apply -f -
       - name: Deploy to staging
         run: |
           if ! helm upgrade --install "$RELEASE" ./helm -n staging \
             -f helm/values-staging.yaml \
             --set image.repository="${{ secrets.DOCKERHUB_USERNAME }}/$IMAGE_NAME" \
             --set image.tag="${{ github.sha }}" \
-            --wait --timeout 2m; then
+            --wait --timeout 3m; then
+            echo "=== POD STATUS & EVENTS ==="
+            kubectl get pods -n staging -l app="$RELEASE" -o wide || true
+            kubectl get events -n staging --sort-by='.lastTimestamp' | tail -n 30 || true
             echo "=== CONTAINER LOGS ==="
             kubectl logs -n staging -l app="$RELEASE" --all-containers --tail=100 || true
             kubectl logs -n staging -l app="$RELEASE" --all-containers --previous --tail=100 || true
-            helm rollback "$RELEASE" -n staging 2>/dev/null || helm uninstall "$RELEASE" -n staging || true
+            helm rollback "$RELEASE" -n staging 2>/dev/null || true
             exit 1
           fi
-      
-      - name: Show why deploy failed # <-- added for debug
-        if: failure() && steps.aks.outcome == 'success'
-        run: kubectl get events -n staging --sort-by='.lastTimestamp' | tail -n 30
-
       - name: Show what is running
         if: always() && steps.aks.outcome == 'success'
-        run: kubectl get pods -n staging -l app="$RELEASE" -o wide; kubectl get httproute -n staging
+        run: kubectl get pods -n staging -l app="$RELEASE" -o wide
 
   deploy-prod:
     if: github.event_name == 'workflow_dispatch'
@@ -136,11 +125,6 @@ jobs:
       - uses: azure/setup-helm@v4
         with:
           version: ${{ env.HELM_VERSION }}
-      - name: Ensure DB secret exists
-        run: |
-          kubectl -n prod create secret generic db-documents \
-            --from-literal=DB_CONNECTION_STRING="Host=${{ vars.DB_HOST }};Port=5432;Database=documents_prod;Username=${{ vars.DB_USER }};Password=${{ secrets.DB_SHARED_PASSWORD }};Ssl Mode=Require" \
-            --dry-run=client -o yaml | kubectl apply -f -
       - name: Deploy to prod
         env:
           TAG: ${{ inputs.tag || github.sha }}
@@ -150,11 +134,9 @@ jobs:
             --set image.repository="${{ secrets.DOCKERHUB_USERNAME }}/$IMAGE_NAME" \
             --set image.tag="$TAG" \
             --wait --rollback-on-failure --timeout 5m
-
-      - name: Show why deploy failed # <-- added for debug
+      - name: Show why deploy failed
         if: failure() && steps.aks.outcome == 'success'
-        run: kubectl get events -n staging --sort-by='.lastTimestamp' | tail -n 30
-        
+        run: kubectl get events -n prod --sort-by='.lastTimestamp' | tail -n 30
       - name: Show what is running
         if: always() && steps.aks.outcome == 'success'
-        run: kubectl get pods -n prod -l app="$RELEASE" -o wide; kubectl get httproute -n prod
+        run: kubectl get pods -n prod -l app="$RELEASE" -o wide
